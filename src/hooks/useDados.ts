@@ -263,3 +263,28 @@ export function traduzirErro(msg: string): string {
   if (/Failed to fetch|NetworkError/i.test(msg)) return 'Sem conexão. Tente de novo.'
   return msg
 }
+
+/** Quantos itens de checklist cada tarefa tem e quantos estão feitos. */
+export function useResumoChecklist() {
+  return useQuery({
+    queryKey: ['checklist_itens', 'resumo'],
+    queryFn: async () => {
+      const dados = checar(await supabase.from('checklist_itens').select('tarefa_id, feito'))
+      const mapa = new Map<string, { feitos: number; total: number }>()
+      for (const i of dados) {
+        const r = mapa.get(i.tarefa_id) ?? { feitos: 0, total: 0 }
+        r.total++
+        if (i.feito) r.feitos++
+        mapa.set(i.tarefa_id, r)
+      }
+      return mapa
+    },
+  })
+}
+
+export function useTodasColunas() {
+  return useQuery({
+    queryKey: ['colunas', 'todas'],
+    queryFn: async () => checar(await supabase.from('colunas').select('id, nome, ordem, cor, projeto_id, e_concluida')),
+  })
+}
