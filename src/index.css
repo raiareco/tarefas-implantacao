@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 223 42% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 223 42% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 223 42% 16%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 223 42% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 20% 97%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 27 100% 96%;
+    --accent-foreground: 223 42% 20%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 16% 91%;
+    --input: 220 16% 88%;
+    --ring: 25 95% 53%;
+    --radius: 0.6rem;
+  }
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-background text-foreground antialiased; font-feature-settings: "cv11"; }
+}
+
+/* FullCalendar com a identidade do sistema */
+.fc {
+  --fc-border-color: hsl(var(--border));
+  --fc-today-bg-color: #FFF7ED;
+  --fc-button-bg-color: #ffffff;
+  --fc-button-text-color: #1E2A4A;
+  --fc-button-border-color: hsl(var(--border));
+  --fc-button-hover-bg-color: #F8FAFC;
+  --fc-button-hover-border-color: hsl(var(--border));
+  --fc-button-active-bg-color: #1E2A4A;
+  --fc-button-active-border-color: #1E2A4A;
+  --fc-event-border-color: transparent;
+  --fc-page-bg-color: #fff;
+  font-size: 0.85rem;
+}
+.fc .fc-button { font-weight: 500; text-transform: none; box-shadow: none !important; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { color: #fff; }
+.fc .fc-toolbar-title { font-size: 1.05rem; font-weight: 600; color: #1E2A4A; text-transform: capitalize; }
+.fc .fc-col-header-cell-cushion { color: #64748B; font-weight: 500; text-transform: capitalize; }
+.fc .fc-daygrid-day-number { color: #334155; }
+.fc .fc-event { cursor: pointer; border-radius: 4px; padding: 0 2px; }
+.fc .evento-concluido { opacity: 0.45; text-decoration: line-through; }
