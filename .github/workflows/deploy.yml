@@ -24,11 +24,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # As chaves públicas do Supabase (URL e publishable) vêm do .env.production versionado.
       - run: npm run build
-        env:
-          # Se existirem secrets com esses nomes, eles têm prioridade sobre o .env.production
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - name: Página 404 para as rotas
         run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
